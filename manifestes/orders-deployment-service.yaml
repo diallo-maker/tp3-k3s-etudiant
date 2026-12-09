@@ -64,16 +64,16 @@ spec:
           valueFrom:
             secretKeyRef:
               # À compléter : nom de l’objet référencé. Comparez avec sa définition.
-              name: A_COMPLETER
+              name: orders-db
               # À compléter : clé du Secret attendue par ce composant.
-              key: A_COMPLETER
+              key: username
         - name: RETAIL_ORDERS_PERSISTENCE_PASSWORD
           valueFrom:
             secretKeyRef:
               # À compléter : nom de l’objet référencé. Comparez avec sa définition.
-              name: A_COMPLETER
+              name: orders-db
               # À compléter : clé du Secret attendue par ce composant.
-              key: A_COMPLETER
+              key: password
       # Droits d’accès aux volumes fournis pour les conteneurs.
       securityContext:
         fsGroup: 1000

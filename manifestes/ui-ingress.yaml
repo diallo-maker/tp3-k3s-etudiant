@@ -4,3 +4,20 @@
 # Ce fichier contient seulement des commentaires pour le moment.
 # Écrivez le manifeste avant de le valider avec un dry-run, puis de l’appliquer.
 # Nom de l’objet : boutique.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: boutique
+spec:
+  ingressClassName: traefik
+  rules:
+  - host: boutique.blackfriday.test
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: ui
+            port:
+              number: 8081

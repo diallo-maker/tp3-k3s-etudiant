@@ -7,15 +7,15 @@ metadata:
 # Configuration souhaitée pour cet objet.
 spec:
   # À compléter : classe de stockage demandée dans l’étape 1.
-  storageClassName: A_COMPLETER
+  storageClassName: local-path
   accessModes:
   # À compléter : mode d’accès adapté au stockage demandé.
-  - A_COMPLETER
+  - ReadWriteOnce
   # Capacité de stockage demandée par le PVC.
   resources:
     requests:
       # À compléter : capacité demandée pour le volume persistant.
-      storage: A_COMPLETER
+      storage: 2Gi
 # Objet suivant du même fichier.
 ---
 apiVersion: v1
@@ -101,10 +101,10 @@ spec:
         volumeMounts:
         - name: data
           # À compléter : dossier de montage cohérent avec la variable PGDATA.
-          mountPath: A_COMPLETER
+          mountPath: /data
       # Volumes accessibles aux conteneurs de ce Pod.
       volumes:
       - name: data
         persistentVolumeClaim:
           # À compléter : nom du PVC qui fournira le volume.
-          claimName: A_COMPLETER
+          claimName: orders-data
