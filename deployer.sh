@@ -213,6 +213,7 @@ read -r -p "Actualisez la boutique et observez le thème. Entrée pour continuer
 
 # Redémarrer les Pods du Deployment sans modifier l’image.
 #kubectl ...
+kubectl rollout restart deployment/ui -n tp3-boutique
 
 # Attendre que les Pods du Deployment soient prêts (commande fournie).
 kubectl rollout status deployment/ui -n tp3-boutique --timeout=300s
@@ -228,6 +229,7 @@ read -r -p "Actualisez la boutique et vérifiez le nouveau thème. Entrée pour 
 
 # Demander deux réplicas pour le Deployment ui.
 #kubectl ...
+kubectl rollout status deployment/ui -n tp3-boutique --timeout=300s
 
 # Attendre que les Pods du Deployment soient prêts (commande fournie).
 kubectl rollout status deployment/ui -n tp3-boutique --timeout=300ss
@@ -235,9 +237,10 @@ kubectl rollout status deployment/ui -n tp3-boutique --timeout=300ss
 
 # Afficher les Pods ui avec leurs adresses IP.
 #kubectl ...
-
+kubectl get pods -n tp3-boutique -o wide
 # Afficher les EndpointSlices du Service ui.
 #kubectl ...
+kubectl get endpointslices -n tp3-boutique
 
 # Pause fournie : observer le résultat avant de poursuivre.
 read -r -p "Comparez les deux Pods prêts et les EndpointSlices. Entrée pour continuer. "
