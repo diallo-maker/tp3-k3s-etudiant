@@ -229,7 +229,7 @@ read -r -p "Actualisez la boutique et vérifiez le nouveau thème. Entrée pour 
 
 # Demander deux réplicas pour le Deployment ui.
 #kubectl ...
-kubectl rollout status deployment/ui -n tp3-boutique --timeout=300s
+kubectl scale deployment/ui --replicas=2 -n tp3-boutique
 
 # Attendre que les Pods du Deployment soient prêts (commande fournie).
 kubectl rollout status deployment/ui -n tp3-boutique --timeout=300ss
@@ -237,10 +237,10 @@ kubectl rollout status deployment/ui -n tp3-boutique --timeout=300ss
 
 # Afficher les Pods ui avec leurs adresses IP.
 #kubectl ...
-kubectl get pods -n tp3-boutique -o wide
+kubectl get pods -n tp3-boutique -o wide -l app=ui
 # Afficher les EndpointSlices du Service ui.
 #kubectl ...
-kubectl get endpointslices -n tp3-boutique
+kubectl get endpointslices -n tp3-boutique -l kubernetes.io/service-name=ui
 
 # Pause fournie : observer le résultat avant de poursuivre.
 read -r -p "Comparez les deux Pods prêts et les EndpointSlices. Entrée pour continuer. "
@@ -252,7 +252,7 @@ read -r -p "Comparez les deux Pods prêts et les EndpointSlices. Entrée pour co
 
 # Afficher les Pods ui du namespace tp3-boutique.
 #kubectl ...
-
+kubectl get pods -n tp3-boutique -l app=ui
 # Saisie fournie : choisir un nom dans la liste affichée juste au-dessus.
 # La variable pod_ui conserve ce nom uniquement pour cette exécution.
 read -r -p "Copiez le nom d’un seul Pod ui à supprimer, puis appuyez sur Entrée : " pod_ui
@@ -269,7 +269,7 @@ fi
 # Supprimer uniquement le Pod dont le nom est conservé dans "$pod_ui".
 # Garder les guillemets autour de la variable dans votre commande.
 #kubectl ...
-
+kubectl delete pod "$pod_ui" -n tp3-boutique
 
 # Attendre que les Pods du Deployment soient prêts (commande fournie).
 kubectl rollout status deployment/ui -n tp3-boutique --timeout=300ss
@@ -277,10 +277,10 @@ kubectl rollout status deployment/ui -n tp3-boutique --timeout=300ss
 
 # Afficher les Pods ui avec leurs adresses IP après le remplacement.
 #kubectl ...
-
+kubectl get pods -n tp3-boutique -o wide -l app=ui
 # Afficher les EndpointSlices du Service ui après le remplacement.
 #kubectl ...
-
+kubectl get endpointslices -n tp3-boutique -l kubernetes.io/service-name=ui
 # Pause fournie : observer le résultat avant de poursuivre.
 read -r -p "Vérifiez les deux Pods prêts et leurs destinations. Entrée pour continuer. "
 
@@ -291,10 +291,11 @@ read -r -p "Vérifiez les deux Pods prêts et leurs destinations. Entrée pour c
 
 # Demander un réplica pour le Deployment ui.
 #kubectl ...
-
+kubectl scale deployment ui --replicas=1 -n tp3-boutique
 # Attendre que les Pods du Deployment soient prêts (commande fournie).
 kubectl rollout status deployment/ui -n tp3-boutique --timeout=300s
 
 
 # Afficher les Pods ui avec leurs adresses IP.
 #kubectl ...
+kubectl get pods -n tp3-boutique -o wide -l app=ui
