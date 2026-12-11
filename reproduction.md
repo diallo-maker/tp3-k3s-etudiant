@@ -8,7 +8,7 @@ Nom : Mamadou B. Diallo
 
 Matricule : 1856207
 
-Nom du ZIP remis : tp3-k3s-mamadou.zip
+Nom du ZIP remis : 1856207.zip
 
 Complétez ce document avec les prérequis et les fichiers de votre projet. Ne mettez aucune valeur de mot de passe ni aucun contenu de kubeconfig.
 

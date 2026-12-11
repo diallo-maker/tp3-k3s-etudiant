@@ -11,8 +11,7 @@ cd -- "$(dirname -- "$0")"
 
 # Ci-dessous, echo affiche le message et exit 1 arrête immédiatement le script.
 # Supprimer ces deux lignes après avoir complété les TODO.
-echo "Squelette à compléter avant utilisation."
-exit 1
+
 
 
 # TP 4.1 — Lancer le port-forward dans un autre terminal.
@@ -129,25 +128,25 @@ kubectl describe hpa ui -n tp3-boutique
 
 # Afficher les Pods ui et vérifier qu’un seul réplica est prêt avant la charge.
 #kubectl ...
-
+kubectl get pods -n tp3-boutique -l app=ui
 # Afficher le HPA ui et vérifier qu’une mesure CPU est disponible.
 #kubectl ...
-
+kubectl get hpa ui -n tp3-boutique
 # Pause fournie : vérifier le CPU au repos et lancer le suivi HPA dans l’autre terminal.
 # Ne pas placer une commande de suivi continu (-w) dans ce script.
 read -r -p "Attendez un Pod prêt, un CPU au repos et une mesure HPA connue. Lancez le suivi HPA dans l’autre terminal. Entrée pour démarrer le deuxième essai. "
 
 # Appliquer le même manifeste charge/charge-ui-job.yaml pour recréer le Job.
 #kubectl ...
-
+kubectl apply -f charge/charge-ui-job.yaml -n tp3-boutique
 # Attendre que le Job charge-ui soit terminé avec succès.
 #kubectl ...
-
+kubectl wait --for=condition=complete job/charge-ui -n tp3-boutique --timeout=300s
 # Sauvegarder les journaux complets du Job dans resultats/avec-hpa.txt.
 #kubectl ...
-
+kubectl logs job/charge-ui -n tp3-boutique > resultats/avec-hpa.txt
 # Supprimer uniquement le Job charge-ui terminé.
 #kubectl ...
-
+kubectl delete job charge-ui -n tp3-boutique
 # Pause fournie : comparer les essais et observer la diminution des réplicas.
 read -r -p "Comparez les deux journaux et observez le retour vers le minimum du HPA. Entrée pour terminer. "
