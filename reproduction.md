@@ -4,11 +4,11 @@
 
 **Retard : une pénalité de 10 % par jour de retard s’applique. Après cinq jours de retard, la note du TP est de 0.**
 
-Nom :
+Nom : Mamadou B. Diallo
 
-Matricule :
+Matricule : 1856207
 
-Nom du ZIP remis :
+Nom du ZIP remis : tp3-k3s-mamadou.zip
 
 Complétez ce document avec les prérequis et les fichiers de votre projet. Ne mettez aucune valeur de mot de passe ni aucun contenu de kubeconfig.
 

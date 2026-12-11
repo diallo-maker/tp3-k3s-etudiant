@@ -5,3 +5,29 @@
 # Ce fichier contient seulement des commentaires pour le moment.
 # Écrivez le manifeste avant de le valider avec un dry-run, puis de l’appliquer.
 # Nom de l’objet HPA (metadata.name) : ui, utilisé par les commandes du TP.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: ui
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: ui
+  minReplicas: 1
+  maxReplicas: 4
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 60
+  # Encadrer la diminution du nombre de réplicas.
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 90
+      policies:
+      - type: Pods
+        value: 1
+        periodSeconds: 45

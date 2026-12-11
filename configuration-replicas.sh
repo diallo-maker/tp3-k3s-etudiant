@@ -85,44 +85,44 @@ mkdir -p resultats
 
 # Retirer le HPA ui s’il existe déjà pour préparer l’essai sans autoscaling.
 #kubectl ...
-
+kubectl delete hpa ui -n tp3-boutique 
 # Demander un seul réplica pour le Deployment ui.
 #kubectl ...
-
+kubectl scale deployment/ui --replicas=1 -n tp3-boutique
 # Vérifier que les Pods sont prêts.
 #kubectl ...
-
+kubectl rollout status deployment/ui -n tp3-boutique --timeout=300s
 # Pause fournie : relever le CPU au repos et préparer l’observation dans un autre terminal.
 read -r -p "Relevez le CPU au repos et préparez le suivi des ressources dans un autre terminal. Entrée pour lancer le premier essai. "
 
 # Tester le manifeste charge/charge-ui-job.yaml sans créer le Job.
 #kubectl ...
-
+kubectl apply --dry-run=server -f charge/charge-ui-job.yaml -n tp3-boutique
 # Appliquer le manifeste du Job charge-ui.
 #kubectl ...
-
+kubectl apply -f charge/charge-ui-job.yaml -n tp3-boutique
 # Attendre que le Job charge-ui soit terminé avec succès (commande fournie).
 kubectl wait --for=condition=complete job/charge-ui -n tp3-boutique --timeout=300s
 
 # Sauvegarder les journaux complets du Job dans resultats/sans-hpa.txt.
 #kubectl ...
-
+kubectl logs job/charge-ui -n tp3-boutique > resultats/sans-hpa.txt
 # Supprimer uniquement le Job charge-ui terminé avant le deuxième essai.
 #kubectl ...
-
+kubectl delete job charge-ui -n tp3-boutique
 
 # TP 5.3 — Déployer le HPA rédigé dans manifestes/ui-hpa.yaml.
 # TODO : inscrire les 3 commandes demandées.
 
 # Tester le manifeste du HPA sans modifier le cluster.
 #kubectl ...
-
+kubectl apply --dry-run=server -f manifestes/ui-hpa.yaml -n tp3-boutique
 # Appliquer le manifeste du HPA.
 #kubectl ...
-
+kubectl apply -f manifestes/ui-hpa.yaml -n tp3-boutique
 # Afficher le HPA ui et vérifier ses paramètres.
 #kubectl ...
-
+kubectl describe hpa ui -n tp3-boutique
 
 # TP 5.4 — Réaliser le deuxième essai avec HPA.
 # TODO : inscrire les 6 commandes demandées.
