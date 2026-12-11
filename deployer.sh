@@ -11,8 +11,7 @@ cd -- "$(dirname -- "$0")"
 
 # Ci-dessous, echo affiche le message et exit 1 arrête immédiatement le script.
 # Supprimer ces deux lignes après avoir complété les TODO.
-echo "Squelette à compléter avant utilisation."
-exit 1
+
 
 # TP 1.1 — Créer le namespace.
 # 1 commande kubectl à ajouter.
@@ -232,7 +231,7 @@ read -r -p "Actualisez la boutique et vérifiez le nouveau thème. Entrée pour 
 kubectl scale deployment/ui --replicas=2 -n tp3-boutique
 
 # Attendre que les Pods du Deployment soient prêts (commande fournie).
-kubectl rollout status deployment/ui -n tp3-boutique --timeout=300ss
+kubectl rollout status deployment/ui -n tp3-boutique --timeout=300s
 
 
 # Afficher les Pods ui avec leurs adresses IP.
@@ -272,7 +271,7 @@ fi
 kubectl delete pod "$pod_ui" -n tp3-boutique
 
 # Attendre que les Pods du Deployment soient prêts (commande fournie).
-kubectl rollout status deployment/ui -n tp3-boutique --timeout=300ss
+kubectl rollout status deployment/ui -n tp3-boutique --timeout=300s
 
 
 # Afficher les Pods ui avec leurs adresses IP après le remplacement.

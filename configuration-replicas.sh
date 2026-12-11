@@ -46,17 +46,17 @@ read -r -p "Vérifiez votre Order ID; sinon arrêtez le script. Entrée pour pou
 
 # Supprimer uniquement ce Pod et attendre la fin de sa suppression.
 #kubectl ...
-
+kubectl delete pod orders-postgresql-0 -n tp3-boutique
 
 # TP 4.5 — Vérifier le remplacement du Pod et la conservation de la commande.
 # TODO : inscrire les 2 commandes demandées; la lecture curl est fournie.
 
 # Attendre que le Pod orders-postgresql-0 soit recréé.
 #kubectl ...
-
+kubectl rollout status statefulset/orders-postgresql -n tp3-boutique --timeout=300s
 # Vérifier que le Pod de remplacement est prêt avant de poursuivre.
 #kubectl ...
-
+kubectl get pods -n tp3-boutique -o wide
 # Relire les commandes enregistrées après le remplacement du Pod.
 curl -fsS --retry 5 --retry-connrefused --retry-delay 1 --connect-timeout 2 --max-time 5 http://127.0.0.1:18081/orders
 printf '\n'
